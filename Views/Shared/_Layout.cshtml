@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Emergency Food Supply</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EmergencyFoodSupply.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header class="ef-header shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand fw-semibold" asp-controller="Home" asp-action="Index">
+                    <span class="brand-icon me-2">??</span>Emergency Food Supply
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" data-route="home">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/locations" data-route="locations">Locations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/search" data-route="search">Citizen Search</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/app" data-route="app">Operations Hub</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center gap-2 nav-auth-wrapper">
+                        <div id="navAuthStatus" class="text-white small"></div>
+                        <button class="btn btn-sm btn-outline-light" id="navLogin" asp-controller="Account" asp-action="Login">Login</button>
+                        <a class="btn btn-sm btn-light" id="navRegister" asp-controller="Account" asp-action="Register">Register</a>
+                        <div id="navUser" class="d-none">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="user-chip">
+                                    <span id="currentUser" class="fw-semibold"></span>
+                                    <span id="currentRole" class="badge bg-light text-dark"></span>
+                                </div>
+                                <button class="btn btn-sm btn-outline-light" type="button" onclick="logout()">Logout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container flex-grow-1 py-4">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="ef-footer mt-auto border-top">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 small text-muted">
+            <span>&copy; @DateTime.UtcNow.Year Emergency Food Supply.</span>
+            <span>Powered by ASP.NET Core, EF Core, and SignalR for live updates.</span>
+            <a asp-controller="Home" asp-action="Privacy" class="link-secondary">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    <script src="~/js/locations-init.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+

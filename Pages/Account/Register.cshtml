@@ -1,0 +1,84 @@
+@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Create An Account";
+}
+<div class="auth-hero row g-0 align-items-stretch">
+  <div class="col-lg-5 d-none d-lg-flex auth-illustration alt">
+    <div class="auth-illustration-content">
+      <h2 class="text-white">Invite New Responders</h2>
+      <p class="text-white-50">Provision secure accounts for key staff, volunteers, and partners to collaborate instantly.</p>
+      <div class="auth-badges">
+        <span class="badge bg-light text-dark">Admin</span>
+        <span class="badge bg-light text-dark">Volunteer</span>
+        <span class="badge bg-light text-dark">Viewer</span>
+      </div>
+      <p class="text-white-50 mt-3">Roles manage who can add locations, adjust inventory, or simply monitor the situation.</p>
+    </div>
+  </div>
+  <div class="col-lg-7 col-xl-6 mx-auto">
+    <div class="card auth-card shadow-soft animate-fade">
+      <div class="card-body p-4 p-lg-5">
+        <h3 class="mb-1 fw-semibold">Register Team Member</h3>
+        <p class="text-muted mb-4">Complete the form below to send immediate access credentials.</p>
+        <form method="post" onsubmit="return registerUser(event)" autocomplete="off" class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Username</label>
+            <input asp-for="Input.Username" class="form-control form-control-lg" placeholder="Unique username" />
+          </div>
+          <div class="col-12">
+            <label class="form-label">Password</label>
+            <input asp-for="Input.Password" type="password" class="form-control form-control-lg" placeholder="Temporary password" />
+            <div class="form-text">Share with the responder securely. They can change it after logging in.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Assign role</label>
+            <select asp-for="Input.Role" class="form-select form-select-lg">
+              <option value="Volunteer">Volunteer</option>
+              <option value="Admin">Admin</option>
+              <option value="Viewer">Viewer</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-primary w-100 btn-lg" type="submit">Create Account</button>
+          </div>
+          <div class="col-12 small text-muted text-center">Already registered? <a href="/Account/Login">Sign in</a>.</div>
+        </form>
+        <div id="registerMsg" class="alert mt-4 d-none" role="alert"></div>
+      </div>
+    </div>
+  </div>
+</div>
+@section Scripts {
+<script>
+async function registerUser(e){
+  e.preventDefault();
+  const message = document.getElementById('registerMsg');
+  message.className = 'alert mt-4 d-none';
+  const username = document.getElementById('Input_Username').value.trim();
+  const password = document.getElementById('Input_Password').value;
+  const role = document.getElementById('Input_Role').value;
+  if(!username || !password){
+    message.textContent = 'Username and password are required.';
+    message.classList.replace('d-none', 'alert-danger');
+    return false;
+  }
+  const response = await fetch('/api/auth/register', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password, role })
+  });
+  if(!response.ok){
+    message.textContent = 'Registration failed. Username might already exist.';
+    message.classList.replace('d-none', 'alert-danger');
+    return false;
+  }
+  message.textContent = 'Account created. They can now sign in and join response operations.';
+  message.classList.replace('d-none', 'alert-success');
+  return false;
+}
+</script>
+}
+
+
+

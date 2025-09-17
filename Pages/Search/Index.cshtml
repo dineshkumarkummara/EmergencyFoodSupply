@@ -1,0 +1,47 @@
+@page
+@model SearchIndexModel
+@{
+    ViewData["Title"] = "Citizen Search";
+}
+<div class="page-title-bar">
+  <div>
+    <h2 class="text-gradient mb-1">Find Emergency Food Nearby</h2>
+    <p class="text-muted mb-0">Check which relief centers currently stock the food you need before traveling.</p>
+  </div>
+</div>
+<div class="card p-4 mb-3 animate-fade search-form-card">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label small text-muted">Latitude</label>
+      <input class="form-control" id="searchLat" placeholder="Latitude" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted">Longitude</label>
+      <input class="form-control" id="searchLng" placeholder="Longitude" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted">Food Type</label>
+      <input class="form-control" id="searchFood" placeholder="e.g. Rice, Water" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small text-muted">Max Results</label>
+      <input class="form-control" id="searchMax" value="5" />
+    </div>
+    <div class="col-md-1 d-grid">
+      <button class="btn btn-primary" type="button" onclick="runSearch()">Search</button>
+    </div>
+  </div>
+  <div class="small text-muted mt-2" id="searchTip">Tip: allow location access for automatic coordinates.</div>
+</div>
+<div class="row g-3" id="searchCards"></div>
+<div class="card p-3 animate-fade mt-3">
+  <div class="table-responsive">
+    <table class="table table-hover table-sm" id="searchResults">
+      <thead><tr><th>Location</th><th>Address</th><th>Distance</th><th>Available Qty</th></tr></thead>
+      <tbody><tr><td colspan="4" class="table-empty">Run a search to display results.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+@section Scripts {
+<script>setupGeolocation();</script>
+}

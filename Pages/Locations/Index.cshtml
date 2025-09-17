@@ -1,0 +1,92 @@
+﻿@page
+@model LocationsIndexModel
+@{
+    ViewData["Title"] = "Locations";
+}
+<div class="page-title-bar">
+  <div>
+    <h2 class="text-gradient mb-1">Shelter & Distribution Network</h2>
+    <p class="text-muted mb-0">Monitor every open site, their managing organizations, and current readiness.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <div class="mini-stat">
+      <span class="label">Active Sites</span>
+      <span class="value" id="locTotal">-</span>
+    </div>
+    <div class="mini-stat">
+      <span class="label">Organizations</span>
+      <span class="value" id="locOrgs">-</span>
+    </div>
+  </div>
+</div>
+<div class="card p-3 mb-3 animate-fade">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label small text-muted">Search</label>
+      <input id="locFilterName" class="form-control" placeholder="Search by location or address" oninput="applyLocationFilters()" />
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted">Organization</label>
+      <select id="locFilterOrg" class="form-select" onchange="applyLocationFilters()">
+        <option value="all">All organizations</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label small text-muted">Sort by</label>
+      <select id="locSort" class="form-select" onchange="applyLocationFilters()">
+        <option value="name">Name</option>
+        <option value="organization">Organization</option>
+      </select>
+    </div>
+    <div class="col-md-2 text-md-end">
+      <button class="btn btn-success w-100 d-none" id="btnNewLoc" type="button" onclick="showCreateLocation()">Add Location</button>
+    </div>
+  </div>
+</div>
+<div class="card p-3 animate-fade">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle" id="locTable">
+      <thead>
+        <tr>
+          <th>Location</th>
+          <th>Organization</th>
+          <th class="text-muted small">Coordinates</th>
+          <th class="text-end" style="width:180px">Manage</th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan="4" class="table-empty">Loading locations.</td></tr></tbody>
+    </table>
+  </div>
+</div>
+<div id="createLocation" class="card p-4 shadow-soft d-none animate-fade mt-3">
+  <h5 class="mb-3">Create New Location</h5>
+  <div class="row g-3">
+    <div class="col-md-6"><input class="form-control" id="locName" placeholder="Location name" /></div>
+    <div class="col-md-6"><input class="form-control" id="locOrg" placeholder="Organization" /></div>
+    <div class="col-md-8"><input class="form-control" id="locAddress" placeholder="Street address" /></div>
+    <div class="col-md-2"><input class="form-control" id="locLat" placeholder="Latitude" /></div>
+    <div class="col-md-2"><input class="form-control" id="locLng" placeholder="Longitude" /></div>
+    <div class="col-12 d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" type="button" onclick="hideCreateLocation()">Cancel</button>
+      <button class="btn btn-primary" type="button" onclick="createLocation()">Save Location</button>
+    </div>
+  </div>
+</div>
+<div id="editLocation" class="card p-4 shadow-soft d-none animate-fade mt-3">
+  <h5 class="mb-3">Edit Location</h5>
+  <input type="hidden" id="editLocId" />
+  <div class="row g-3">
+    <div class="col-md-6"><input class="form-control" id="editLocName" placeholder="Location name" /></div>
+    <div class="col-md-6"><input class="form-control" id="editLocOrg" placeholder="Organization" /></div>
+    <div class="col-md-8"><input class="form-control" id="editLocAddress" placeholder="Street address" /></div>
+    <div class="col-md-2"><input class="form-control" id="editLocLat" placeholder="Latitude" /></div>
+    <div class="col-md-2"><input class="form-control" id="editLocLng" placeholder="Longitude" /></div>
+    <div class="col-12 d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" type="button" onclick="cancelEditLocation()">Cancel</button>
+      <button class="btn btn-primary" type="button" onclick="saveLocationEdit()">Update</button>
+    </div>
+  </div>
+</div>
+@section Scripts {
+<script>loadLocations();</script>
+}

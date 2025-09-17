@@ -1,0 +1,83 @@
+@page "/locations/{id:int}"
+@model LocationDetailModel
+@{
+    ViewData["Title"] = "Location Detail";
+}
+<div class="page-title-bar">
+  <div>
+    <h2 id="locTitle" class="text-gradient">Location</h2>
+    <p id="locMeta" class="text-muted mb-0">Loading metadata…</p>
+  </div>
+  <div class="d-flex gap-2">
+    <button id="btnEditLoc" class="btn btn-outline-secondary d-none" type="button" onclick="toggleEditLocation(true)">Edit</button>
+    <button id="btnDeleteLoc" class="btn btn-danger d-none" type="button" onclick="deleteLocation()">Delete</button>
+    <a class="btn btn-outline-primary" href="/locations">Back to Locations</a>
+  </div>
+</div>
+<div id="editLocationCard" class="card p-3 mb-3 d-none animate-fade">
+  <h5 class="mb-3">Edit Location</h5>
+  <div class="row g-2">
+    <div class="col-md-4"><input id="editLocName" class="form-control" placeholder="Name" /></div>
+    <div class="col-md-4"><input id="editLocOrg" class="form-control" placeholder="Organization" /></div>
+    <div class="col-md-4"><input id="editLocAddress" class="form-control" placeholder="Address" /></div>
+    <div class="col-md-3"><input id="editLocLat" class="form-control" placeholder="Latitude" /></div>
+    <div class="col-md-3"><input id="editLocLng" class="form-control" placeholder="Longitude" /></div>
+    <div class="col-md-6 text-end d-flex justify-content-end gap-2 mt-2">
+      <button class="btn btn-outline-secondary" type="button" onclick="toggleEditLocation(false)">Cancel</button>
+      <button class="btn btn-primary" type="button" onclick="updateLocation()">Save Changes</button>
+    </div>
+  </div>
+  <div id="editLocMsg" class="small mt-2"></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card p-3 animate-fade h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="mb-0">Inventory Overview</h4>
+        <span id="invCount" class="badge bg-primary"></span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover" id="invTable">
+          <thead>
+            <tr><th>Food Item</th><th>Qty</th><th>Expiration</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card p-3 d-none mt-3" id="addItemBox">
+        <h6 class="mb-2">Add inventory</h6>
+        <div class="row g-2">
+          <div class="col-md-4"><input class="form-control" id="itemFood" placeholder="Food type" /></div>
+          <div class="col-md-3"><input class="form-control" id="itemQty" placeholder="Quantity" type="number" min="0" /></div>
+          <div class="col-md-3"><input class="form-control" id="itemExp" placeholder="Expiration (yyyy-mm-dd)" /></div>
+          <div class="col-md-2"><button class="btn btn-primary w-100" type="button" onclick="createItem()">Add</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card p-3 animate-fade">
+      <h4 class="mb-3">Distribution Desk</h4>
+      <div class="card p-3 mb-3 d-none" id="distBox">
+        <div class="row g-2 align-items-end">
+          <div class="col-md-4"><label class="form-label small text-muted">Inventory item</label><select class="form-select" id="distItem"></select></div>
+          <div class="col-md-2"><label class="form-label small text-muted">Quantity</label><input class="form-control" id="distQty" type="number" min="1" /></div>
+          <div class="col-md-3"><label class="form-label small text-muted">Recipient</label><input class="form-control" id="distRec" placeholder="Name" /></div>
+          <div class="col-md-3"><label class="form-label small text-muted">Identifier</label><input class="form-control" id="distId" placeholder="Badge/ID" /></div>
+          <div class="col-12"><button class="btn btn-warning mt-2" type="button" onclick="logDistribution()">Log Distribution</button></div>
+        </div>
+      </div>
+      <h6>Recent activity</h6>
+      <ul id="distLogs" class="list-unstyled small"></ul>
+    </div>
+    <div class="card p-3 animate-fade mt-3">
+      <h4 class="mb-3">Live SignalR Feed</h4>
+      <ul id="rtEvents" class="list-unstyled small"></ul>
+    </div>
+  </div>
+</div>
+@section Scripts {
+<script>initLocation(@Model.Id);</script>
+}
+
+
